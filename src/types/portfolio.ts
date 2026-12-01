@@ -25,15 +25,6 @@ export type Project = {
   technologies?: string[];
 };
 
-export type ContactHref =
-  | `https://${string}`
-  | `mailto:${string}`
-  | `tel:${string}`;
-
-export type SocialLink =
-  | { label: "LinkedIn" | "GitHub"; href: `https://${string}` }
-  | { label: "E-mail"; href: `mailto:${string}` };
-
 export type PortfolioContent = {
   identity: string;
   navigation: NavigationItem[];
@@ -42,10 +33,8 @@ export type PortfolioContent = {
   projects: { heading: [string, string]; items: Project[] };
   footer: {
     heading: string;
-    contactLabel: string;
-    contactHref?: ContactHref;
+    contacts: { kind: "linkedin" | "github"; label: string; href: string }[];
     contactNote?: string;
-    socialLinks?: SocialLink[];
     signature?: string;
   };
 };

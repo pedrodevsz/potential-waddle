@@ -11,6 +11,7 @@ async function ProtectedAdmin({ children }: { children: React.ReactNode }) {
       <header className="admin-header">
         <Link href="/admin">Administração · Pedro</Link>
         <div className="admin-actions">
+          <Link href="/admin/solicitacoes">Solicitações de contato</Link>
           <Link href="/">Ver portfólio</Link>
           <AuthControls mode="logout" />
         </div>

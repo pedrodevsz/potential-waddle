@@ -38,14 +38,17 @@ export const portfolioContent = {
   },
   footer: {
     heading: "Vamos criar algo juntos?",
-    contactLabel: "Entre em contato",
-    socialLinks: [
+    contacts: [
       {
+        kind: "linkedin",
         label: "LinkedIn",
         href: "https://www.linkedin.com/in/pedroenriqueps",
       },
-      { label: "GitHub", href: "https://github.com/pedrodevsz" },
-      { label: "E-mail", href: "mailto:pedrodevs25@gmail.com" },
+      {
+        kind: "github",
+        label: "GitHub",
+        href: "https://github.com/pedrodevsz",
+      },
     ],
   },
 } satisfies PortfolioContent;

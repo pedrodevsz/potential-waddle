@@ -73,7 +73,7 @@ Edite `src/data/portfolio.ts` para alterar identificação, navegação interna,
 
 `hero.title` é uma tupla de três partes, atualmente `["Pedro", "dev", "web"]`. Os mesmos valores alimentam as palavras animadas e o título contínuo anunciado por leitores de tela, unidas por um espaço.
 
-Os contatos do rodapé ficam em `footer.socialLinks`: LinkedIn e GitHub aceitam destinos HTTPS e abrem em nova aba com `noopener noreferrer`; E-mail aceita `mailto:` e abre sem nova aba. Os ícones são SVGs decorativos. Os destinos reais de Pedro já estão configurados. `contactLabel` mantém a chamada “Entre em contato”. `contactHref` continua opcional para uma chamada com destino próprio; `contactNote` e `signature` só aparecem quando têm conteúdo.
+Os contatos do rodapé oferecem LinkedIn, GitHub e cópia do e-mail. O formulário aceita solicitações de retorno por telefone. Consulte [Contatos no rodapé](docs/contact-requests.md).
 
 Os projetos publicados são gerenciados em `/admin` e carregados do MongoDB. Consulte [Administração](docs/admin.md) e [Galeria de projetos](docs/project-gallery.md).
 
