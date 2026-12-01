@@ -18,6 +18,7 @@ export const portfolioContent = {
     items: [
       {
         id: "demonstrative-finance",
+        images: [], // Sem imagens reais: mantém a prévia demonstrativa.
         title: "Projeto demonstrativo 01",
         description: "Aplicação web · Conceito",
         variant: "finance",
@@ -26,6 +27,7 @@ export const portfolioContent = {
       },
       {
         id: "demonstrative-editorial",
+        images: [],
         title: "Projeto demonstrativo 02",
         description: "Website · Conceito",
         variant: "editorial",

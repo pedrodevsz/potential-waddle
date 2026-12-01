@@ -229,17 +229,20 @@ a:focus-visible {
   padding: 0.5rem var(--page-gutter) 3.5rem;
 }
 
-.projects-heading,
+.section-heading,
 .footer h2 {
+  width: 100%;
+  max-width: 48rem;
   font-family: inherit;
   font-size: clamp(2.75rem, 13.5vw, 4rem);
   font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+  text-align: left;
 }
 
 .projects-heading {
   margin: 0 0 1.65rem;
-  line-height: 0.88;
-  letter-spacing: -0.065em;
 }
 
 .project-list {
@@ -258,7 +261,7 @@ a:focus-visible {
 }
 
 .project-visual {
-  aspect-ratio: 1.9 / 1;
+  aspect-ratio: 1.55 / 1;
   overflow: hidden;
   border-radius: 0.6rem;
   background: #ece6da;
@@ -268,6 +271,161 @@ a:focus-visible {
 .project-visual-editorial {
   background: linear-gradient(145deg, #7397a9, #c0a17b);
   color: #f7f1e8;
+}
+
+.project-gallery {
+  min-width: 0;
+}
+
+.project-gallery-viewport {
+  padding: 1rem 0.5rem 0.5rem;
+  overflow: hidden;
+}
+
+.project-gallery-stage {
+  position: relative;
+  overflow: visible;
+  background: transparent;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.project-gallery-sheet {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: var(--surface);
+  transform: translate(var(--sheet-x), var(--sheet-y))
+    rotate(var(--sheet-rotation)) scale(var(--sheet-scale));
+  transition:
+    transform 220ms ease,
+    opacity 220ms ease;
+  pointer-events: none;
+}
+
+.project-gallery-sheet.is-leaving {
+  opacity: 0.15;
+}
+
+.is-dragging .project-gallery-sheet.is-front {
+  transition: none;
+}
+
+.project-gallery-sheet.is-front {
+  pointer-events: auto;
+  cursor: zoom-in;
+}
+
+.is-dragging .project-gallery-sheet.is-front {
+  cursor: grabbing;
+}
+
+.project-gallery-sheet img,
+.project-image-dialog-frame img {
+  object-fit: contain;
+}
+
+.project-gallery-sheet:focus-visible,
+.project-image-dialog button:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: -4px;
+}
+
+html:has(.project-image-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.project-image-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  overscroll-behavior: contain;
+}
+
+.project-image-dialog[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.project-image-dialog::backdrop {
+  background: rgb(0 0 0 / 85%);
+}
+
+.project-image-dialog-frame {
+  position: relative;
+  width: 100%;
+  animation: project-image-enter 220ms ease-out both;
+}
+
+.project-image-dialog-frame img {
+  pointer-events: none;
+}
+
+.project-image-dialog button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+@keyframes project-image-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.project-gallery-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding-inline: 0.25rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.project-gallery-controls button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  cursor: pointer;
+}
+
+.project-gallery-controls button[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.project-gallery-controls button:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+  border-radius: 0.2rem;
 }
 
 .mock-browser {
@@ -333,15 +491,39 @@ a:focus-visible {
   line-height: 1.4;
 }
 
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 0.75rem 0;
+  list-style: none;
+}
+
+.project-technologies li {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+.project-repository {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .footer {
   padding: 1.5rem var(--page-gutter) 2.25rem;
 }
 
 .footer h2 {
-  max-width: 9em;
   margin: 0 0 1.35rem;
-  line-height: 0.9;
-  letter-spacing: -0.07em;
 }
 
 .contact-label {
@@ -443,7 +625,13 @@ a:focus-visible {
   }
 
   .page-shell {
-    width: min(calc(100% - clamp(3rem, 10vw, 12rem)), 52rem);
+    width: min(calc(100% - clamp(3rem, 10vw, 12rem)), 64rem);
+  }
+
+  .page-shell > :is(.site-header, .footer),
+  .page-shell > main > :is(.hero, .about) {
+    max-width: 52rem;
+    margin-inline: auto;
   }
 
   .site-header {
@@ -532,34 +720,26 @@ a:focus-visible {
   }
 
   .projects {
+    max-width: 48rem;
+    margin-inline: auto;
     padding-block: 0.75rem 4.25rem;
   }
 
   .projects-heading {
     margin-bottom: 1.8rem;
-    line-height: 0.95;
   }
 
-  .projects-heading,
+  .section-heading,
   .footer h2 {
     font-size: clamp(3rem, 6vw, 4rem);
   }
 
-  .projects-heading br {
-    display: none;
-  }
-
   .project-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.15rem;
   }
 
   .project-card {
     padding: 0.8rem;
-  }
-
-  .project-visual {
-    aspect-ratio: 1.6 / 1;
   }
 
   .mock-browser {
@@ -591,10 +771,6 @@ a:focus-visible {
     padding-block: 1rem 3rem;
   }
 
-  .footer h2 {
-    max-width: 8em;
-  }
-
   .contact-label {
     padding: 0.7rem 1.4rem;
     font-size: 0.95rem;
@@ -603,6 +779,16 @@ a:focus-visible {
   .signature {
     margin-top: 3.5rem;
     font-size: 0.8rem;
+  }
+}
+
+@media (min-width: 1120px) {
+  .projects {
+    max-width: none;
+  }
+
+  .project-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -647,6 +833,14 @@ a:focus-visible {
     transform: none;
   }
 
+  .project-image-dialog-frame {
+    animation: none;
+  }
+
+  .project-gallery-sheet {
+    transition: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
@@ -685,6 +879,10 @@ a:focus-visible {
 }
 
 @media (scripting: none) {
+  .project-gallery-controls {
+    display: none;
+  }
+
   .reveal {
     opacity: 1;
     transform: none;

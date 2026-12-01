@@ -69,13 +69,13 @@ public/
 
 ## Edição do conteúdo
 
-Edite `src/data/portfolio.ts` para alterar identificação, navegação interna, apresentação, tecnologias, projetos e rodapé. Os tipos ficam em `src/types/portfolio.ts`. A composição da página está em `src/app/page.tsx`; os metadados estão em `src/app/layout.tsx`.
+Edite `src/data/portfolio.ts` para alterar identificação, navegação interna, apresentação, tecnologias e rodapé. Os tipos ficam em `src/types/portfolio.ts`. A composição da página está em `src/app/page.tsx`; os metadados estão em `src/app/layout.tsx`.
 
 `hero.title` é uma tupla de três partes, atualmente `["Pedro", "dev", "web"]`. Os mesmos valores alimentam as palavras animadas e o título contínuo anunciado por leitores de tela, unidas por um espaço.
 
 Os contatos do rodapé ficam em `footer.socialLinks`: LinkedIn e GitHub aceitam destinos HTTPS e abrem em nova aba com `noopener noreferrer`; E-mail aceita `mailto:` e abre sem nova aba. Os ícones são SVGs decorativos. Os destinos reais de Pedro já estão configurados. `contactLabel` mantém a chamada “Entre em contato”. `contactHref` continua opcional para uma chamada com destino próprio; `contactNote` e `signature` só aparecem quando têm conteúdo.
 
-Os projetos atuais são conceitos demonstrativos, com prévias produzidas em HTML e CSS. Não representam trabalhos reais e não possuem destinos externos. O contrato atual de projeto contém textos e uma variante visual; imagens reais e links exigem adaptação do contrato e do cartão quando os materiais forem fornecidos.
+Os projetos publicados são gerenciados em `/admin` e carregados do MongoDB. Consulte [Administração](docs/admin.md) e [Galeria de projetos](docs/project-gallery.md).
 
 ## Pendências
 
@@ -83,7 +83,7 @@ Os projetos atuais são conceitos demonstrativos, com prévias produzidas em HTM
 - Fornecer a logo definitiva, caso substitua a identificação textual.
 - Validar a interface nas larguras e interações descritas em `AGENTS.md` antes da publicação.
 
-Não invente contatos, URLs, experiência, clientes ou métricas. Enquanto faltarem materiais, preserve a identificação dos projetos como demonstrativos.
+Não invente contatos, URLs, experiência, clientes ou métricas.
 
 ## Orientações do repositório
 

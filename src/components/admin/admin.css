@@ -1,0 +1,194 @@
+.admin-shell {
+  width: min(calc(100% - 2rem), 64rem);
+  margin: 0 auto;
+  padding-block: 2rem 4rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-status {
+  display: block;
+  margin-block: 1rem;
+}
+.admin-shell h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-block: 1.5rem;
+}
+.admin-shell h2 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+.admin-header,
+.admin-actions,
+.admin-section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.admin-header,
+.admin-section-title {
+  justify-content: space-between;
+}
+.admin-shell a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.admin-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+.admin-shell a.admin-button {
+  text-decoration: none;
+}
+.admin-primary {
+  border-color: var(--foreground);
+}
+.admin-shell :is(button, input, textarea):focus-visible,
+.admin-feedback:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+.admin-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.admin-hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.admin-form {
+  max-width: 48rem;
+}
+.admin-form fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.admin-form label {
+  display: block;
+  margin: 1.25rem 0 0.45rem;
+}
+.admin-form :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+}
+.admin-form textarea {
+  resize: vertical;
+}
+.admin-feedback:empty {
+  display: none;
+}
+.admin-feedback,
+.admin-shell [role="alert"] {
+  line-height: 1.5;
+}
+.admin-image-list,
+.admin-project-list {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+.admin-form .admin-image-fields {
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 1rem;
+}
+.admin-image-fields legend {
+  padding-inline: 0.25rem;
+}
+.admin-image-fields .admin-actions {
+  margin-top: 1rem;
+}
+.admin-section-title {
+  margin-top: 2rem;
+}
+.admin-save {
+  margin-top: 2rem;
+}
+.admin-upload-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 22rem;
+  aspect-ratio: 1.6;
+  object-fit: contain;
+  border-radius: 0.45rem;
+  background: var(--background);
+}
+.admin-image-fields progress {
+  width: min(100%, 20rem);
+  margin-top: 1rem;
+}
+.admin-cleanup {
+  margin-block: 1.5rem;
+}
+.admin-project-list > li {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  min-width: 0;
+}
+.admin-project-card {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+.admin-cover {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: 0.45rem;
+}
+.admin-project-copy h2 {
+  margin-top: 0;
+}
+.admin-dialog {
+  width: min(calc(100% - 2rem), 30rem);
+  max-height: calc(100svh - 2rem);
+  overflow-y: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--background);
+  color: var(--foreground);
+}
+.admin-dialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+.admin-dialog .admin-actions {
+  margin-top: 1.5rem;
+}
+.admin-login {
+  max-width: 34rem;
+  padding-top: 10svh;
+}
+@media (min-width: 768px) {
+  .admin-project-card {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+}

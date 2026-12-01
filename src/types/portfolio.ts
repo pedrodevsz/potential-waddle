@@ -6,19 +6,29 @@ export type NavigationItem = {
 
 export type ProjectVariant = "finance" | "editorial";
 
-export type ContactHref =
-  | `https://${string}`
-  | `mailto:${string}`
-  | `tel:${string}`;
+export type ProjectImage = {
+  id: string;
+  src: string;
+  alt: string;
+  fileId?: string;
+};
 
 export type Project = {
   id: string;
   title: string;
-  description: string;
-  variant: ProjectVariant;
-  previewBrand: string;
-  previewTitle: string;
+  description?: string;
+  variant?: ProjectVariant;
+  previewBrand?: string;
+  previewTitle?: string;
+  images?: ProjectImage[];
+  repositoryUrl?: string;
+  technologies?: string[];
 };
+
+export type ContactHref =
+  | `https://${string}`
+  | `mailto:${string}`
+  | `tel:${string}`;
 
 export type SocialLink =
   | { label: "LinkedIn" | "GitHub"; href: `https://${string}` }
